@@ -3,7 +3,7 @@
 #include "cyphers.h"
 #include <iostream>
 
-void interactiveMenu:: userFileNameInput (){ // ввод путей к файлам и ключа
+void interactiveMenu:: userFileNameInput (){ // ввод путей к файлам и ключа шифрования
     std::cin.ignore(10000, '\n');
     std::cout << "What file needs to be opened?\n";
     getline (std::cin, fileNameRead);
@@ -30,7 +30,7 @@ bool interactiveMenu:: run (){
     Cyphers cypherAlgorythms;
 
     do{
-        userChoiceInput (); //ввод выбора алгоритма, либо выход из программы
+        userChoiceInput (); //ввод выбора подпункта меню
 
         switch (choice){
             case 0: std::cout << "Exit"; return true;
@@ -45,6 +45,7 @@ bool interactiveMenu:: run (){
 
                 if (cypherAlgorythms.rc4EncryptDecrypt (fileOperations.sendBuffer(), keyString) == false){
                     std::cout << "Key is empty!" << std::endl;
+                    continue;
                 }
                 break;
 
@@ -58,6 +59,7 @@ bool interactiveMenu:: run (){
 
                 if (cypherAlgorythms.xorEncryptDecrypt (fileOperations.sendBuffer(), keyString) == false){
                     std::cout << "Key is empty!";
+                    continue;
                 }
                 break;
 
