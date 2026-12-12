@@ -32,17 +32,19 @@ bool interactiveMenu:: run (){
     do{
         userChoiceInput (); //ввод выбора подпункта меню
 
+        if ((choice == 1) || (choice == 2)){ //если юзер выбрал один из алгоритмов
+            userFileNameInput ();
+
+            if (fileOperations.readFile(fileNameRead) == false){
+                std::cout << "File doesnt exist! Or reading error has accured!" << std::endl;
+                continue;
+            }
+        }
+
         switch (choice){
             case 0: std::cout << "Exit"; return true;
 
             case 1:
-                userFileNameInput ();
-
-                if (fileOperations.readFile(fileNameRead) == false){
-                    std::cout << "File doesnt exist! Or reading error has accured!" << std::endl;
-                    continue;
-                }
-
                 if (cypherAlgorythms.rc4EncryptDecrypt (fileOperations.sendBuffer(), keyString) == false){
                     std::cout << "Key is empty!" << std::endl;
                     continue;
@@ -50,15 +52,8 @@ bool interactiveMenu:: run (){
                 break;
 
             case 2:
-                userFileNameInput ();
-
-                if (fileOperations.readFile(fileNameRead) == false){
-                    std::cout << "File doesnt exist! Or reading error has accured!" << std::endl;
-                    continue;
-                }
-
                 if (cypherAlgorythms.xorEncryptDecrypt (fileOperations.sendBuffer(), keyString) == false){
-                    std::cout << "Key is empty!";
+                    std::cout << "Key is empty!" << std::endl;
                     continue;
                 }
                 break;
