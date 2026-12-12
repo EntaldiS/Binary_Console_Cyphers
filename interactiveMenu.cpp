@@ -3,7 +3,7 @@
 #include "cyphers.h"
 #include <iostream>
 
-void interactiveMenu:: userFileNameInput (){ // пользовательский ввод данных
+void interactiveMenu:: userFileNameInput (){ // ввод путей к файлам и ключа
     std::cin.ignore(10000, '\n');
     std::cout << "What file needs to be opened?\n";
     getline (std::cin, fileNameRead);
@@ -13,7 +13,7 @@ void interactiveMenu:: userFileNameInput (){ // пользовательский
     getline (std::cin, keyString);
 }
 
-void interactiveMenu::userChoiceInput (){
+void interactiveMenu::userChoiceInput (){ //ввод пункта меню юзером
     std::cout << "Which algorythm? RC4 [1] or XOR[2] or close[0]?\n";
     std::cin >> choice;
 
@@ -33,46 +33,42 @@ bool interactiveMenu:: run (){
         userChoiceInput (); //ввод выбора алгоритма, либо выход из программы
 
         switch (choice){
-        case 1:
-            userFileNameInput (); //ввод путей к файлам и ключа
+            case 0: std::cout << "Exit"; return true;
 
-            if (fileOperations.readFile(fileNameRead) == false){
-                std::cout << "File doesnt exist! Or reading error has accured!" << std::endl;
+            case 1:
+                userFileNameInput ();
+
+                if (fileOperations.readFile(fileNameRead) == false){
+                    std::cout << "File doesnt exist! Or reading error has accured!" << std::endl;
+                    continue;
+                }
+
+                if (cypherAlgorythms.rc4EncryptDecrypt (fileOperations.sendBuffer(), keyString) == false){
+                    std::cout << "Key is empty!" << std::endl;
+                }
                 break;
-            }
 
-            if (cypherAlgorythms.rc4EncryptDecrypt (fileOperations.sendBuffer(), keyString) == false){
-                std::cout << "Key is empty!" << std::endl;
+            case 2:
+                userFileNameInput ();
+
+                if (fileOperations.readFile(fileNameRead) == false){
+                    std::cout << "File doesnt exist! Or reading error has accured!" << std::endl;
+                    continue;
+                }
+
+                if (cypherAlgorythms.xorEncryptDecrypt (fileOperations.sendBuffer(), keyString) == false){
+                    std::cout << "Key is empty!";
+                }
                 break;
-            }
-            if (fileOperations.writeFile(fileNameWrite) == false){
-                std::cout << "Writting error has accured!" << std::endl;
-                break;
-            }
-            std::cout << "===Operation is completed!===" << std::endl; break;
 
-        case 2:
-            userFileNameInput (); //ввод путей к файлам и ключа
-
-            if (fileOperations.readFile(fileNameRead) == false){
-                std::cout << "File doesnt exist! Or reading error has accured!" << std::endl;
-                break;
-            }
-
-            if (cypherAlgorythms.xorEncryptDecrypt (fileOperations.sendBuffer(), keyString) == false){
-                std::cout << "Key is empty!";
-                break;
-            }
-            if (fileOperations.writeFile(fileNameWrite) == false){
-                std::cout << "Writting error has accured!" << std::endl;
-                break;
-            }
-            std::cout << "===Operation is completed!===" << std::endl; break;
-
-        case 0: std::cout << "Exit"; return false; break;
-
-        default: std::cout << "Wrong command!" << std::endl; break;
+            default: std::cout << "Wrong command!" << std::endl; continue;
         }
+
+    if (fileOperations.writeFile(fileNameWrite) == false){
+        std::cout << "Writting error has accured!" << std::endl;
+        return false;
+    }
+    std::cout << "===Operation is completed!===" << std::endl;
     }
     while (choice); // пока не введен 0 что равно выходу из проги
 
